@@ -1,0 +1,122 @@
+﻿<UserControl x:Class="HelpfulUtilites.FileWatcher"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:HelpfulUtilites"
+             mc:Ignorable="d">
+    
+    <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="0 0 0 40">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition x:Name="col" Width="1*"/>
+            <ColumnDefinition Width="1*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="60"/>
+        </Grid.RowDefinitions>
+        
+        <TextBlock Text="Путь к папке" 
+                   FontSize="25"
+                   Height="30"
+                   Foreground="White" 
+                   HorizontalAlignment="Center" 
+                   Margin="0 0 0 10"/>
+
+
+        <StackPanel Grid.Row="1" Margin="0 0 10 0">
+            <Border Background="#803D3D3D"  CornerRadius="12" >
+                <TextBox Padding="10" Text="{Binding DirectoryPath, UpdateSourceTrigger=PropertyChanged}"
+                         HorizontalAlignment="Stretch"
+                         SelectionBrush="#5d5d5d"
+                         Background="Transparent"
+                         Foreground="White"
+                         FontSize="20"
+                         BorderThickness="0"
+                         CaretBrush="White"/>
+            </Border>
+            <Grid Margin="0 10 0 0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="3*"/>
+                </Grid.ColumnDefinitions>
+                <Button Content="Стоп" Grid.Column="0" Height="50" Command="{Binding StopCommand}">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                            <Setter Property="Background" Value="#801e1e1e"/>
+                        </Style>
+                    </Button.Style>
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="12"/>
+                        </Style>
+
+                    </Button.Resources>
+                </Button>
+                <Button Content="Запустить просмотр" Height="50" Grid.Column="1" Margin="10 0 0 0" Command="{Binding StartCommand}">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                            <Setter Property="Background" Value="#801e1e1e"/>
+                        </Style>
+                    </Button.Style>
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="12"/>
+                        </Style>
+
+                    </Button.Resources>
+                </Button>
+            </Grid>
+        </StackPanel>
+
+        <Grid Grid.Row="2" Margin="0 10 10 0" Grid.RowSpan="3">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <TextBlock Text="Логи" 
+                       Grid.Row="0"
+                       FontSize="25"
+                       Height="30"
+                       Foreground="White" 
+                       HorizontalAlignment="Center" 
+                       Margin="0 0 0 10"/>
+            
+            <Border Background="#803D3D3D" Grid.Row="1" CornerRadius="12">
+                <ScrollViewer>
+                    <TextBlock FontSize="15" Text="{Binding Logs, UpdateSourceTrigger=PropertyChanged}"
+                           Foreground="White"
+                           Padding="10"
+                           VerticalAlignment="Top"
+                           />
+                    
+                </ScrollViewer>
+            </Border>
+
+        </Grid>
+        
+        <TextBlock Text="Шаблоны для изменения" 
+                   FontSize="25" 
+                   Height="30"
+                   Foreground="White" 
+                   HorizontalAlignment="Center" 
+                   Margin="0 0 0 10"
+                   Grid.Column="1"/>
+
+        
+        <Border Grid.Row="1" Grid.Column="1" Background="#803D3D3D" Grid.RowSpan="3"  CornerRadius="12" Margin="10 0 0 0">
+            <TextBox Padding="10" Text="{Binding Filters, UpdateSourceTrigger=PropertyChanged}"
+                     HorizontalAlignment="Stretch"
+                     SelectionBrush="#5d5d5d"
+                     Background="Transparent"
+                     Foreground="White"
+                     FontSize="20"
+                     BorderThickness="0"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     CaretBrush="White"/>
+        </Border>
+    </Grid>
+</UserControl>
